@@ -14,12 +14,28 @@
   --accent:#7c6bff;--danger:#ff6b81;--ok:#36d399;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);
-  background:radial-gradient(1200px 700px at 15% -10%,#1b2a5e55,transparent),
-             radial-gradient(1000px 600px at 110% 10%,#6a2a8c44,transparent),
+html{height:100%;
+  background:radial-gradient(1200px 700px at 15% -10%,#1b2a5e66,transparent),
+             radial-gradient(1000px 600px at 110% 10%,#6a2a8c55,transparent),
              linear-gradient(160deg,var(--bg0),var(--bg1));
-  background-attachment:fixed;min-height:100vh}
+  background-attachment:fixed}
+body{margin:0;min-height:100%;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);position:relative}
+/* ---------- Fondo degradado borroso animado ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg::before,.bg::after,.bg i{content:"";position:absolute;border-radius:50%;filter:blur(95px);will-change:transform}
+.bg::before{width:62vw;height:62vw;left:-14vw;top:-20vw;opacity:.55;
+  background:radial-gradient(circle at 35% 35%,#8b6bff,#5a21a6 55%,transparent 70%);
+  animation:floatA 22s ease-in-out infinite alternate}
+.bg::after{width:58vw;height:58vw;right:-16vw;bottom:-22vw;opacity:.5;
+  background:radial-gradient(circle at 60% 40%,#00c2d8,#128f7e 52%,transparent 70%);
+  animation:floatB 28s ease-in-out infinite alternate}
+.bg i{display:block;width:40vw;height:40vw;left:40vw;top:35vh;opacity:.32;
+  background:radial-gradient(circle at 50% 50%,#2f6db5,#0077ff 45%,transparent 68%);
+  animation:floatC 25s ease-in-out infinite alternate}
+@keyframes floatA{from{transform:translate(0,0) scale(1)}to{transform:translate(9vw,7vh) scale(1.15)}}
+@keyframes floatB{from{transform:translate(0,0) scale(1)}to{transform:translate(-8vw,-6vh) scale(1.2)}}
+@keyframes floatC{from{transform:translate(0,0) scale(1)}to{transform:translate(-10vw,8vh) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.bg::before,.bg::after,.bg i{animation:none}}
 button{font:inherit;cursor:pointer;border:none;color:inherit}
 .hidden{display:none!important}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f1530;border:1px solid var(--line);
@@ -27,7 +43,7 @@ button{font:inherit;cursor:pointer;border:none;color:inherit}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------- LOGIN ---------- */
-#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;z-index:2}
 .lcard{width:100%;max-width:400px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border:1px solid var(--line);border-radius:20px;padding:34px 30px;box-shadow:0 30px 80px #0009}
 .logo{width:62px;height:62px;border-radius:16px;margin:0 auto 16px;display:grid;place-items:center;
@@ -46,7 +62,7 @@ button{font:inherit;cursor:pointer;border:none;color:inherit}
 .lerr{color:var(--danger);font-size:13px;text-align:center;margin-top:14px;min-height:18px}
 
 /* ---------- APP ---------- */
-#app{max-width:1060px;margin:0 auto;padding:22px 20px 60px}
+#app{max-width:1060px;margin:0 auto;padding:22px 20px 60px;position:relative;z-index:2}
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .topbar .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px}
 .topbar .brand .dot{width:34px;height:34px;border-radius:10px;background:var(--g-accesos);display:grid;place-items:center}
@@ -136,6 +152,7 @@ button{font:inherit;cursor:pointer;border:none;color:inherit}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i></div>
 
 <!-- LOGIN -->
 <div id="login">
