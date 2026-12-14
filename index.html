@@ -284,6 +284,15 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
 .cal-del:hover{background:rgba(255,107,129,.28)}
 .cal-err{color:var(--danger);font-size:13px;margin-top:10px;min-height:16px}
 .cal-load{opacity:.55;pointer-events:none}
+.cal-bar select,.cal-form select{color-scheme:dark;-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:38px;
+  background:linear-gradient(135deg,rgba(244,114,182,.16),rgba(139,92,246,.16)) padding-box,rgba(10,14,32,.55);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d8b4fe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,rgba(244,114,182,.16),rgba(139,92,246,.16));
+  background-repeat:no-repeat,no-repeat;background-position:right 14px center,0 0;background-size:12px 8px,100% 100%;
+  background-color:rgba(10,14,32,.55);border:1px solid rgba(192,132,252,.35);transition:border-color .15s,box-shadow .15s}
+.cal-bar select:hover,.cal-form select:hover{border-color:#c084fc}
+.cal-bar select:focus,.cal-form select:focus{outline:none;border-color:#c084fc;box-shadow:0 0 0 3px #c084fc33}
+.cal-bar select option,.cal-form select option{background:#1a1440;color:#fff}
+.cal-bar select option:checked,.cal-form select option:checked{background:#6d28d9}
 @media(max-width:720px){.cal-day{min-height:86px}.cal-bar .mtitle{min-width:0;flex:1;font-size:19px}}
 @media(max-width:560px){
   .cal-bar{gap:8px}.cal-bar .mtitle{flex:1;min-width:0;font-size:18px;white-space:nowrap}.cal-bar .sp{flex:1 1 100%;height:0}
