@@ -208,6 +208,96 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
   .step{gap:12px}
   #toTop{right:16px;bottom:16px;width:42px;height:42px}
 }
+
+/* ---------- CALENDARIO DE VACACIONES ---------- */
+:root{--g-cal:linear-gradient(135deg,#f472b6,#8b5cf6)}
+.navcard.c{background:var(--g-cal);box-shadow:0 18px 44px #b45cf644;grid-column:1/-1;min-height:140px}
+.vhead.c .vic{background:var(--g-cal)}
+.cal-panel{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cal-msg{color:var(--muted);font-size:14px;line-height:1.55}
+.cal-msg code{background:rgba(0,0,0,.3);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.cal-login{max-width:380px;margin:10px auto}
+.cal-login h3{margin:0 0 4px;font-size:18px;text-align:center}
+.cal-login p{margin:0 0 18px;color:var(--muted);font-size:13px;text-align:center}
+.cal-login .lbtn{background:var(--g-cal);box-shadow:0 12px 30px #b45cf644}
+.cal-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cal-bar .mtitle{font-size:22px;font-weight:700;min-width:190px;text-align:center}
+.cal-bar .nav{width:40px;height:40px;border-radius:11px;background:var(--glass2);border:1px solid var(--line);font-size:18px;color:var(--text)}
+.cal-bar .nav:hover{background:var(--glass)}
+.cal-bar .sp{flex:1}
+.cal-bar select{padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font-size:14px}
+.cal-bar select:focus{outline:none;border-color:#c084fc}
+.cal-add{background:var(--g-cal);color:#fff;font-weight:600;padding:10px 16px;border-radius:11px;font-size:14px;box-shadow:0 10px 26px #b45cf644}
+.cal-add:hover{filter:brightness(1.1)}
+.cal-ghost{background:var(--glass2);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:11px;font-size:13px}
+.cal-ghost:hover{background:var(--glass)}
+.cal-legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-dow{text-align:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:4px 0 6px}
+.cal-day{position:relative;min-height:112px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:6px;
+  display:flex;flex-direction:column;gap:3px;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}
+.cal-day:hover{border-color:#c084fc88;background:var(--glass2)}
+.cal-day.out{opacity:.38}
+.cal-day.we{background:rgba(255,255,255,.035)}
+.cal-day.today{border-color:#f472b6;box-shadow:0 0 0 1px #f472b6 inset}
+.cal-day.sel{border-color:#c084fc;background:rgba(192,132,252,.12)}
+.cal-day .dn{font-size:13px;font-weight:700;margin:0 0 2px 2px}
+.cal-day.today .dn{color:#ff9ccf}
+.chip{display:block;width:100%;text-align:left;font-size:11.5px;line-height:1.25;padding:3px 6px;border-radius:6px;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 26%,transparent)}
+.chip:hover{background:color-mix(in srgb,var(--c) 42%,transparent)}
+.chip.pendiente{border-style:dashed;border-width:1px 1px 1px 3px;border-color:var(--c)}
+.chip.rechazada{text-decoration:line-through;opacity:.55}
+.more{font-size:11px;color:#d8b4fe;text-align:left;padding:1px 4px;background:none}
+.more:hover{text-decoration:underline}
+.cal-list{margin-top:22px}
+.cal-list h3{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-list h3 button{font-size:12px;font-weight:400}
+.row{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:8px}
+.row .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.row .who2{font-weight:600;min-width:110px}
+.row .when{color:var(--muted);font-size:13px;min-width:150px}
+.row .det{flex:1;min-width:0;font-size:13px;color:#d6defa}
+.row .det small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:6px;color:#fff;background:color-mix(in srgb,var(--c) 35%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.est{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.est.pendiente{color:#fde68a;border-color:#fbbf2466}.est.rechazada{color:#fecaca;border-color:#ff6b8166}.est.aprobada{color:#a7f3d0;border-color:#36d39966}
+.cal-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.cal-sum div{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cal-sum b{display:block;font-size:22px;margin-top:2px;background:var(--g-cal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cal-sum span{font-size:13px;color:var(--muted)}
+.cal-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,20,.6);backdrop-filter:blur(6px)}
+.cal-modal .box{width:100%;max-width:560px;max-height:calc(100vh - 36px);overflow:auto;background:#121a33f2;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 80px #000a}
+.cal-modal h3{margin:0 0 16px;font-size:19px}
+.cal-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal-form .full{grid-column:1/-1}
+.cal-form label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;letter-spacing:.4px;text-transform:uppercase}
+.cal-form input,.cal-form select,.cal-form textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:#fff;font:inherit;font-size:14px}
+.cal-form textarea{min-height:70px;resize:vertical}
+.cal-form input:focus,.cal-form select:focus,.cal-form textarea:focus{outline:none;border-color:#c084fc;box-shadow:0 0 0 3px #c084fc33}
+.cal-form select option{background:#121a33}
+.cal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cal-actions .sp{flex:1}
+.cal-del{background:rgba(255,107,129,.14);border:1px solid #ff6b8166;color:#ffb3c0;padding:10px 14px;border-radius:11px;font-size:13px}
+.cal-del:hover{background:rgba(255,107,129,.28)}
+.cal-err{color:var(--danger);font-size:13px;margin-top:10px;min-height:16px}
+.cal-load{opacity:.55;pointer-events:none}
+@media(max-width:720px){.cal-day{min-height:86px}.cal-bar .mtitle{min-width:0;flex:1;font-size:19px}}
+@media(max-width:560px){
+  .cal-bar{gap:8px}.cal-bar .mtitle{flex:1;min-width:0;font-size:18px;white-space:nowrap}.cal-bar .sp{flex:1 1 100%;height:0}
+  .cal-bar select{flex:1 1 40%;min-width:0}.cal-add{flex:1 1 100%}
+  .cal-legend span:last-child{margin-left:0!important}
+  .cal-grid{gap:3px}.cal-day{min-height:58px;padding:4px;border-radius:9px;flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+  .cal-day .dn{width:100%;font-size:12px;margin:0}
+  .chip{width:8px;height:8px;padding:0;border:none;border-radius:50%;background:var(--c);font-size:0}
+  .chip.pendiente{background:none;border:1.5px solid var(--c)}
+  .more{font-size:10px;padding:0 2px}
+  .cal-dow{font-size:10px;letter-spacing:.2px}
+  .row{flex-wrap:wrap;gap:6px 10px}.row .when{min-width:0}.row .det{flex:1 1 100%}
+  .cal-form{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -264,6 +354,11 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
         <span class="count" id="cnt-herramientas"></span>
         <div><h3>Herramientas online</h3><span>Utilidades web para el día a día</span></div>
+        <span class="arrow">→</span>
+      </button>
+      <button class="navcard c hidden" data-go="calendario" id="navCal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
+        <div><h3>Calendario de vacaciones</h3><span>Vacaciones, tiempo a favor e incidencias del personal</span></div>
         <span class="arrow">→</span>
       </button>
     </div>
@@ -324,7 +419,42 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
     <div class="tools" id="toolList"></div>
   </div>
 
+
+  <!-- CALENDARIO DE VACACIONES -->
+  <div class="view" id="v-calendario">
+    <button class="back" data-back>← Inicio</button>
+    <div class="vhead c"><span class="vic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h2>Calendario de vacaciones</h2></div>
+    <p class="vsub">Ausencias del personal guardadas en la base de datos. Toca un día para agregar una ausencia o una etiqueta para editarla.</p>
+    <div id="calBody"></div>
+  </div>
+
   <div class="foot">Contenido cifrado · El acceso se solicita en cada inicio · Cierre automático por inactividad</div>
+</div>
+
+
+<div class="cal-modal hidden" id="calModal" role="dialog" aria-modal="true" aria-labelledby="calMTitle">
+  <div class="box">
+    <h3 id="calMTitle">Nueva ausencia</h3>
+    <form id="calForm" class="cal-form" autocomplete="off">
+      <div class="full"><label for="cfPersona">Persona</label>
+        <select id="cfPersona" required></select>
+        <input id="cfNueva" class="hidden" placeholder="Nombre de la persona nueva" style="margin-top:8px"></div>
+      <div><label for="cfIni">Desde</label><input type="date" id="cfIni" required></div>
+      <div><label for="cfFin">Hasta</label><input type="date" id="cfFin" required></div>
+      <div><label for="cfTipo">Tipo</label><select id="cfTipo"></select></div>
+      <div><label for="cfEstado">Estado</label><select id="cfEstado"></select></div>
+      <div class="full"><label for="cfMotivo">Motivo</label><input id="cfMotivo" maxlength="200" placeholder="Ej. viaje familiar, cita médica, día de cumpleaños"></div>
+      <div class="full"><label for="cfCubre">Quién cubre</label><input id="cfCubre" list="cfPersonal" maxlength="120" placeholder="Opcional"><datalist id="cfPersonal"></datalist></div>
+      <div class="full"><label for="cfNotas">Notas</label><textarea id="cfNotas" maxlength="1000" placeholder="Opcional"></textarea></div>
+    </form>
+    <div class="cal-err" id="calErr"></div>
+    <div class="cal-actions">
+      <button class="cal-del hidden" id="calDel" type="button">Eliminar</button>
+      <span class="sp"></span>
+      <button class="cal-ghost" id="calCancel" type="button">Cancelar</button>
+      <button class="cal-add" id="calSave" type="submit" form="calForm">Guardar</button>
+    </div>
+  </div>
 </div>
 
 <button id="toTop" title="Volver arriba" aria-label="Volver arriba">↑</button>
@@ -332,7 +462,7 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
 
 <script>
 /* ===== Vault (contenido cifrado AES-256-CBC + HMAC-SHA256, clave derivada con PBKDF2) ===== */
-const VAULT = {"iter":200000,"payload":{"iv":"ayLk0yYhwruXHILSLDWsSQ==","ct":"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","tag":"660gGhSZwbYFRp5J2DoH01wIydvVNiQ+xix1F/Qa+6E="},"users":[{"user":"Alan","salt":"SX1dTIkL8DRG6M5DtT7ahw==","ivw":"2GfwxQ1+2Y/UwBmqnIwg+Q==","cw":"Rla/hafCcx8BogTEEcmdpnlF1jeZ/q32dSR+fLEQkjA1eKLJPfYkhkJKteugP7DLAPJftIXEbhbtf7eAD/rCwVtpOI/53e4xdWAefkgu3ak=","tagw":"0RIDnN9x2KI3bL7yRaDMAOAW3e4mqH0C+aa6SecCyXk="},{"user":"Daniel","salt":"Za+V/2tj88PojN1xPBVnew==","ivw":"ICiUqsIf0+7C3oRwzqUiyQ==","cw":"hNBucXMIBRTwRuhfCoZuyvtMH/T+v45R9WX4irlfupTtmK6Pm0II/IN2LTvDq3VC9/34Gp1iHsbtO+02aWw1L3WzWmavbejuvW4F+kYeQvc=","tagw":"mNZwsad7o2IJNu1ATVp7g9rKyeqJbubFB1Pn5MBqeiQ="},{"user":"Miriam","salt":"mkJiS8KPRZpf2f1gXBa7Sw==","ivw":"cy7fGUr9PDkCg5pZ/sRvJg==","cw":"xKMtBKw8/wQyKgWaF8mR583smFdJD41ejoy4tnm7Id1doNByOsZ75sMLodWpDXWg3UQHAiOzhVt0HjTxVki8Z27on/842ylpkunX4XcA8p0=","tagw":"0vEPhrIsBh6I+38f6ozNmUJS/IRT9EaH9znDyP4EVmQ="}]};
+const VAULT = {"iter":200000,"payload":{"iv":"TotQzee0KIEWp1yVahdFLA==","ct":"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","tag":"iunNRZHFExH1+xsUtw77loR0suKPzneEQRE3zq9NC1g="},"users":[{"user":"Alan","salt":"NzLW8FwafCKH31PE68W3nA==","ivw":"LyJSZS87Jy1+AAC7z/8F9A==","cw":"SCGpdiqdFxP+aHI0eQ6dyf4q/C4m1QPvKalJ2ONCTBizMaI/k8w3D8P7hQx6pzJMQSaiIGKuGhU1QO+cUCpoIEl7PQ8EflTPWT2vb6uvjOE=","tagw":"4gAjgLS0RxOmdTacpTuMcrW96YtY3X69H693KbYFPSA="},{"user":"Daniel","salt":"TPTOTFJo6XSwaw3P0CkrFA==","ivw":"Q9vWS7v5lpW/Xm0ZzPa6qg==","cw":"g/mhwGsWTauPIIx41ddGgKP4XKxXF+e7/XsxfbOmiuEHS2dUqnUsIFDP91yqvD+FD9+xTI8Wbw7Qa+rtDG4UkxHl7cqPpz3SsqMjH+aitWc=","tagw":"47850IK26rs5uv2AglhEFRespDRLpNRih5jvMe/rDGk="},{"user":"Miriam","salt":"LbsVkNBg5P6dO4pfgo21Nw==","ivw":"Rt9+fZ/wMMntP1H3L+bjwA==","cw":"u57ZOV+pGRww2wi4zac6Yl/LV4LVM7COD6/kEunH807BiAmEXoste2N5AvvMq/l719rB1WuctUizqIRcVWHXfJkD8m18hfCDC/WDuNbnewY=","tagw":"kg9s9BXsYqhLk6NVCRCY8wJZpgSq3npY0mdgsBT2ACA="}]};
 
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
@@ -407,7 +537,7 @@ $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 $$('[data-back]').forEach(b=>b.onclick=()=>show('home'));
 
 /* ===== Render ===== */
-function buildAll(){ renderAccesos(); renderGuias(); renderDownloads(); renderHerramientas(); updateCounts(); resetIdle(); }
+function buildAll(){ renderAccesos(); renderGuias(); renderDownloads(); renderHerramientas(); updateCounts(); setupCal(); resetIdle(); }
 
 /* Accesos personales: cada usuario guarda los suyos en su propio navegador (localStorage) */
 const shown=new Set();
@@ -545,6 +675,256 @@ function resetIdle(){
   idleT=setTimeout(()=>{ DATA=null; location.reload(); },10*60*1000);
 }
 ['click','keydown','mousemove','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));
+
+/* ===== Calendario de vacaciones (Supabase) =====
+   Solo se muestra a los usuarios listados en payload.json → calendario.usuarios.
+   La protección real está en Supabase: sin la cuenta de Alan o Miriam no se ve ni se guarda nada. */
+const SB_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const SB_SRI='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+const CAL_KEY='cal-auth';
+try{ sessionStorage.removeItem(CAL_KEY); }catch(e){} // al recargar o salir del portal también se cierra el calendario
+const CAL_TIPOS={
+  vacaciones:{t:'Vacaciones',c:'#34d399'}, tiempo_a_favor:{t:'Tiempo a favor',c:'#60a5fa'},
+  incapacidad:{t:'Incapacidad',c:'#fb7185'}, cumpleanos:{t:'Día de cumpleaños',c:'#f472b6'},
+  capacitacion:{t:'Capacitación',c:'#fbbf24'}, permiso:{t:'Permiso',c:'#a78bfa'}, otro:{t:'Otro',c:'#94a3b8'}};
+const CAL_EST={aprobada:'Aprobada',pendiente:'Pendiente',rechazada:'Rechazada'};
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pdate=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);};
+const nDias=(a,b)=>Math.round((pdate(b)-pdate(a))/864e5)+1;
+const fmtR=(a,b)=>{const x=pdate(a),y=pdate(b);
+  if(a===b) return x.getDate()+' '+MES3[x.getMonth()]+' '+x.getFullYear();
+  if(x.getFullYear()!==y.getFullYear()) return x.getDate()+' '+MES3[x.getMonth()]+' '+x.getFullYear()+' – '+y.getDate()+' '+MES3[y.getMonth()]+' '+y.getFullYear();
+  return x.getDate()+(x.getMonth()===y.getMonth()?'':' '+MES3[x.getMonth()])+' – '+y.getDate()+' '+MES3[y.getMonth()]+' '+y.getFullYear();};
+let SB=null, sbLoading=null;
+const hoy=new Date();
+const CAL={y:hoy.getFullYear(), m:hoy.getMonth(), items:[], personal:[], dia:null, fp:'', ft:'', editId:null, sum:false, seq:0};
+
+const calCfg=()=>(DATA&&DATA.calendario)||null;
+const calAllowed=()=>{const c=calCfg();return !!(c&&ME&&(c.usuarios||[]).some(u=>String(u).toLowerCase()===ME.toLowerCase()));};
+function setupCal(){ $('#navCal').classList.toggle('hidden',!calAllowed()); }
+$('#navCal').addEventListener('click',()=>calOpen());
+
+function loadSupabase(){
+  if(window.supabase&&window.supabase.createClient) return Promise.resolve();
+  if(sbLoading) return sbLoading;
+  sbLoading=new Promise((ok,bad)=>{
+    const s=document.createElement('script'); s.src=SB_SRC; s.integrity=SB_SRI; s.crossOrigin='anonymous';
+    s.onload=ok; s.onerror=()=>{sbLoading=null;bad(new Error('nolib'));}; document.head.appendChild(s);
+  });
+  return sbLoading;
+}
+function calMsg(html){ $('#calBody').innerHTML=`<div class="cal-panel cal-msg">${html}</div>`; }
+
+async function calOpen(){
+  if(!calAllowed()) return;
+  const c=calCfg();
+  if(!c.supabaseUrl||!c.supabaseKey||/TU_PROYECTO|PEGA_AQUI/.test(c.supabaseUrl+c.supabaseKey)){
+    calMsg('Falta configurar Supabase. En <code>payload.json</code> llena <code>calendario.supabaseUrl</code> y <code>calendario.supabaseKey</code> y vuelve a generar el index con <code>ACTUALIZAR.command</code>.');
+    return;
+  }
+  if(!SB){
+    calMsg('Cargando calendario…');
+    try{ await loadSupabase(); }catch(e){ calMsg('No se pudo cargar la librería de Supabase. Revisa la conexión a internet e inténtalo de nuevo.'); return; }
+    SB=window.supabase.createClient(c.supabaseUrl,c.supabaseKey,{auth:{storage:window.sessionStorage,storageKey:CAL_KEY,persistSession:true,autoRefreshToken:true}});
+  }
+  const {data}=await SB.auth.getSession();
+  if(data&&data.session) calShell(); else calLogin();
+}
+
+function calLogin(msg){
+  let mail=''; try{ mail=localStorage.getItem('cal-email')||''; }catch(e){}
+  $('#calBody').innerHTML=`
+    <form class="cal-panel cal-login" id="calLoginForm" autocomplete="on">
+      <h3>Acceso al calendario</h3>
+      <p>Inicia sesión con tu usuario del calendario.</p>
+      <div class="field"><label for="calMail">Usuario</label><input id="calMail" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" required value="${esc(mail)}"></div>
+      <div class="field"><label for="calPass">Contraseña</label><input id="calPass" type="password" autocomplete="current-password" required></div>
+      <button class="lbtn" type="submit" id="calLbtn">Entrar al calendario</button>
+      <div class="lerr" id="calLerr">${esc(msg||'')}</div>
+    </form>`;
+  (mail?$('#calPass'):$('#calMail')).focus();
+  $('#calLoginForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const b=$('#calLbtn'); b.disabled=true; b.textContent='Verificando...'; $('#calLerr').textContent='';
+    const usuario=$('#calMail').value.trim().toLowerCase(), email=usuario.includes('@')?usuario:usuario+'@calendario.local';
+    const {error}=await SB.auth.signInWithPassword({email,password:$('#calPass').value});
+    b.disabled=false; b.textContent='Entrar al calendario';
+    if(error){ $('#calLerr').textContent=/invalid/i.test(error.message)?'Usuario o contraseña incorrectos.':'No se pudo iniciar sesión: '+error.message; $('#calPass').value=''; return; }
+    try{ localStorage.setItem('cal-email',usuario); }catch(e){}
+    calShell();
+  });
+}
+
+function calShell(){
+  $('#calBody').innerHTML=`
+    <div class="cal-bar">
+      <button class="nav" id="calPrev" title="Mes anterior" aria-label="Mes anterior">‹</button>
+      <div class="mtitle" id="calTitle"></div>
+      <button class="nav" id="calNext" title="Mes siguiente" aria-label="Mes siguiente">›</button>
+      <button class="cal-ghost" id="calHoy">Hoy</button>
+      <span class="sp"></span>
+      <select id="calFP" aria-label="Filtrar por persona"><option value="">Todo el personal</option></select>
+      <select id="calFT" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option>${Object.entries(CAL_TIPOS).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('')}</select>
+      <button class="cal-add" id="calNew">+ Agregar ausencia</button>
+    </div>
+    <div class="cal-legend">${Object.values(CAL_TIPOS).map(v=>`<span><i style="background:${v.c}"></i>${v.t}</span>`).join('')}<span style="margin-left:auto"><button class="mini" id="calSumBtn">Resumen del año</button> <button class="mini" id="calOut">Cerrar sesión del calendario</button></span></div>
+    <div id="calSum"></div>
+    <div id="calGridWrap"></div>
+    <div class="cal-list" id="calList"></div>`;
+  $('#calPrev').onclick=()=>calMove(-1); $('#calNext').onclick=()=>calMove(1);
+  $('#calHoy').onclick=()=>{CAL.y=hoy.getFullYear();CAL.m=hoy.getMonth();CAL.dia=null;calLoad();};
+  $('#calFP').onchange=e=>{CAL.fp=e.target.value;calRender();};
+  $('#calFT').onchange=e=>{CAL.ft=e.target.value;calRender();};
+  $('#calNew').onclick=()=>calEdit(null,CAL.dia||ymd(new Date(CAL.y,CAL.m,CAL.y===hoy.getFullYear()&&CAL.m===hoy.getMonth()?hoy.getDate():1)));
+  $('#calSumBtn').onclick=()=>{CAL.sum=!CAL.sum;calSummary();};
+  $('#calOut').onclick=async()=>{ await SB.auth.signOut(); calLogin('Sesión del calendario cerrada.'); };
+  $('#calGridWrap').addEventListener('click',calGridClick);
+  $('#calList').addEventListener('click',e=>{
+    const b=e.target.closest('[data-id]'); if(b) return calEdit(+b.dataset.id);
+    if(e.target.closest('#calAllMonth')){CAL.dia=null;calRender();}
+  });
+  calLoad(true);
+}
+function calMove(d){ CAL.m+=d; if(CAL.m<0){CAL.m=11;CAL.y--;} if(CAL.m>11){CAL.m=0;CAL.y++;} CAL.dia=null; calLoad(); }
+function calRange(){ const first=new Date(CAL.y,CAL.m,1), start=new Date(CAL.y,CAL.m,1-first.getDay());
+  const last=new Date(CAL.y,CAL.m+1,0), end=new Date(CAL.y,CAL.m,last.getDate()+(6-last.getDay())); return [start,end]; }
+
+async function calLoad(withPersonal){
+  const seq=++CAL.seq, [s,e]=calRange();
+  $('#calTitle').textContent=MESES[CAL.m]+' '+CAL.y;
+  const w=$('#calGridWrap'); if(w) w.classList.add('cal-load');
+  try{
+    if(withPersonal||!CAL.personal.length) await calLoadPersonal();
+    const {data,error}=await SB.from('ausencias').select('*').lte('fecha_inicio',ymd(e)).gte('fecha_fin',ymd(s)).order('fecha_inicio').order('persona');
+    if(error) throw error;
+    if(seq!==CAL.seq) return;
+    CAL.items=data||[];
+    calRender();
+    if(CAL.sum) calSummary();
+  }catch(err){ calFail(err); }
+  finally{ if(w) w.classList.remove('cal-load'); }
+}
+async function calLoadPersonal(){
+  const {data,error}=await SB.from('personal').select('nombre,activo').order('nombre');
+  if(error) throw error;
+  CAL.personal=(data||[]);
+  const fp=$('#calFP'); if(fp){ fp.innerHTML='<option value="">Todo el personal</option>'+CAL.personal.map(p=>`<option ${p.nombre===CAL.fp?'selected':''}>${esc(p.nombre)}</option>`).join(''); }
+}
+function calFail(err){
+  const m=String(err&&err.message||err);
+  if(/JWT|session|expired|401/i.test(m)) return calLogin('Tu sesión del calendario expiró. Vuelve a entrar.');
+  toast('Error: '+m);
+}
+const calVis=()=>CAL.items.filter(a=>(!CAL.fp||a.persona===CAL.fp)&&(!CAL.ft||a.tipo===CAL.ft));
+const calColor=a=>(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).c;
+
+function calRender(){
+  $('#calTitle').textContent=MESES[CAL.m]+' '+CAL.y;
+  const [s,e]=calRange(), vis=calVis(), today=ymd(hoy);
+  let h=DIAS.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let d=new Date(s); d<=e; d.setDate(d.getDate()+1)){
+    const k=ymd(d), dayItems=vis.filter(a=>a.fecha_inicio<=k&&a.fecha_fin>=k), max=4;
+    const cls=['cal-day', d.getMonth()!==CAL.m?'out':'', (d.getDay()===0||d.getDay()===6)?'we':'', k===today?'today':'', k===CAL.dia?'sel':''].join(' ');
+    h+=`<div class="${cls}" data-day="${k}"><div class="dn">${d.getDate()}</div>`+
+      dayItems.slice(0,max).map(a=>`<button class="chip ${esc(a.estado)}" style="--c:${calColor(a)}" data-id="${a.id}" title="${esc(a.persona+' · '+(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).t+(a.motivo?' · '+a.motivo:'')+(a.estado!=='aprobada'?' · '+CAL_EST[a.estado]:''))}">${esc(a.persona)}</button>`).join('')+
+      (dayItems.length>max?`<button class="more" data-more="${k}">+${dayItems.length-max} más</button>`:'')+`</div>`;
+  }
+  $('#calGridWrap').innerHTML=`<div class="cal-grid">${h}</div>`;
+  calRenderList(vis);
+}
+function calRenderList(vis){
+  const ms=ymd(new Date(CAL.y,CAL.m,1)), me=ymd(new Date(CAL.y,CAL.m+1,0));
+  const rows=CAL.dia? vis.filter(a=>a.fecha_inicio<=CAL.dia&&a.fecha_fin>=CAL.dia) : vis.filter(a=>a.fecha_inicio<=me&&a.fecha_fin>=ms);
+  const title=CAL.dia? 'Ausencias del '+pdate(CAL.dia).getDate()+' de '+MESES[pdate(CAL.dia).getMonth()].toLowerCase()+` <button class="mini" id="calAllMonth">Ver todo el mes</button>` : 'Ausencias de '+MESES[CAL.m].toLowerCase()+' · '+rows.length;
+  $('#calList').innerHTML=`<h3>${title}</h3>`+(rows.length? rows.map(a=>{const t=CAL_TIPOS[a.tipo]||CAL_TIPOS.otro, n=nDias(a.fecha_inicio,a.fecha_fin);
+    return `<div class="row"><span class="dot" style="background:${t.c}"></span><span class="who2">${esc(a.persona)}</span>
+      <span class="when">${fmtR(a.fecha_inicio,a.fecha_fin)} · ${n} día${n===1?'':'s'}</span>
+      <span class="det"><span class="tag" style="--c:${t.c}">${t.t}</span>${esc(a.motivo||'')}${a.cubre?`<small>Cubre: ${esc(a.cubre)}</small>`:''}${a.notas&&a.notas!=='Importado del PowerPoint'?`<small>${esc(a.notas)}</small>`:''}</span>
+      <span class="est ${esc(a.estado)}">${CAL_EST[a.estado]||esc(a.estado)}</span>
+      <button class="mini" data-id="${a.id}">Editar</button></div>`;}).join('') : '<p style="color:var(--muted)">Sin ausencias registradas.</p>');
+}
+function calGridClick(e){
+  const chip=e.target.closest('.chip'); if(chip) return calEdit(+chip.dataset.id);
+  const more=e.target.closest('.more'); if(more){ CAL.dia=more.dataset.more; calRender(); $('#calList').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const day=e.target.closest('.cal-day'); if(!day) return;
+  if(matchMedia('(max-width:560px)').matches && CAL.dia!==day.dataset.day){ CAL.dia=day.dataset.day; calRender(); return; } // en celular: primero ver el día
+  calEdit(null,day.dataset.day);
+}
+
+async function calSummary(){
+  const box=$('#calSum'); if(!CAL.sum){ box.innerHTML=''; return; }
+  const y=CAL.y, ys=y+'-01-01', ye=y+'-12-31';
+  box.innerHTML=`<div class="cal-panel cal-msg" style="margin-bottom:16px">Calculando…</div>`;
+  const {data,error}=await SB.from('ausencias').select('persona,fecha_inicio,fecha_fin').eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',ye).gte('fecha_fin',ys);
+  if(error) return calFail(error);
+  const tot={}; (data||[]).forEach(a=>{const s=a.fecha_inicio<ys?ys:a.fecha_inicio, f=a.fecha_fin>ye?ye:a.fecha_fin; tot[a.persona]=(tot[a.persona]||0)+nDias(s,f);});
+  const list=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
+  box.innerHTML=`<div class="cal-panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px;font-size:16px">Días de vacaciones aprobadas en ${y}</h3>
+    <p class="cal-msg" style="margin:0 0 14px;font-size:12.5px">Cuenta días naturales (incluye fines de semana).</p>
+    ${list.length?`<div class="cal-sum">${list.map(([p,n])=>`<div><span>${esc(p)}</span><b>${n}</b></div>`).join('')}</div>`:'<p class="cal-msg">Sin vacaciones registradas.</p>'}</div>`;
+}
+
+/* ----- Formulario ----- */
+function calEdit(id,fecha){
+  const a=id? CAL.items.find(x=>x.id===id) : null;
+  CAL.editId=a?a.id:null;
+  $('#calMTitle').textContent=a?'Editar ausencia':'Nueva ausencia';
+  const nombres=CAL.personal.filter(p=>p.activo||(a&&p.nombre===a.persona)).map(p=>p.nombre);
+  $('#cfPersona').innerHTML='<option value="">Selecciona…</option>'+nombres.map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__nueva">+ Agregar persona…</option>';
+  $('#cfPersonal').innerHTML=nombres.map(n=>`<option value="${esc(n)}">`).join('');
+  $('#cfTipo').innerHTML=Object.entries(CAL_TIPOS).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('');
+  $('#cfEstado').innerHTML=Object.entries(CAL_EST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('#cfPersona').value=a?a.persona:(CAL.fp||'');
+  $('#cfNueva').classList.add('hidden'); $('#cfNueva').value='';
+  $('#cfIni').value=a?a.fecha_inicio:fecha; $('#cfFin').value=a?a.fecha_fin:fecha;
+  $('#cfTipo').value=a?a.tipo:(CAL.ft||'vacaciones'); $('#cfEstado').value=a?a.estado:'aprobada';
+  $('#cfMotivo').value=a?(a.motivo||''):''; $('#cfCubre').value=a?(a.cubre||''):''; $('#cfNotas').value=a?(a.notas||''):'';
+  $('#calDel').classList.toggle('hidden',!a); $('#calErr').textContent='';
+  $('#calModal').classList.remove('hidden');
+  setTimeout(()=>(a?$('#cfMotivo'):$('#cfPersona')).focus(),30);
+}
+function calClose(){ $('#calModal').classList.add('hidden'); CAL.editId=null; }
+$('#cfPersona').addEventListener('change',e=>{const n=e.target.value==='__nueva';$('#cfNueva').classList.toggle('hidden',!n);if(n)$('#cfNueva').focus();});
+$('#cfIni').addEventListener('change',()=>{ if(!$('#cfFin').value||$('#cfFin').value<$('#cfIni').value) $('#cfFin').value=$('#cfIni').value; });
+$('#calCancel').onclick=calClose;
+$('#calModal').addEventListener('click',e=>{ if(e.target.id==='calModal') calClose(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#calModal').classList.contains('hidden')){ e.stopImmediatePropagation(); calClose(); } },true);
+$('#calForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const err=$('#calErr'); err.textContent='';
+  let persona=$('#cfPersona').value; const nueva=$('#cfNueva').value.trim();
+  if(persona==='__nueva') persona=nueva;
+  const ini=$('#cfIni').value, fin=$('#cfFin').value;
+  if(!persona) return err.textContent='Selecciona o escribe la persona.';
+  if(!ini||!fin) return err.textContent='Indica las fechas.';
+  if(fin<ini) return err.textContent='La fecha "Hasta" no puede ser anterior a "Desde".';
+  const row={persona,fecha_inicio:ini,fecha_fin:fin,tipo:$('#cfTipo').value,estado:$('#cfEstado').value,
+    motivo:$('#cfMotivo').value.trim()||null,cubre:$('#cfCubre').value.trim()||null,notas:$('#cfNotas').value.trim()||null};
+  const b=$('#calSave'); b.disabled=true; b.textContent='Guardando…';
+  try{
+    if(!CAL.personal.some(p=>p.nombre===persona)){
+      const r=await SB.from('personal').insert({nombre:persona}); if(r.error&&r.error.code!=='23505') throw r.error;
+      await calLoadPersonal();
+    }
+    const r=CAL.editId? await SB.from('ausencias').update(row).eq('id',CAL.editId) : await SB.from('ausencias').insert(row);
+    if(r.error) throw r.error;
+    toast(CAL.editId?'Ausencia actualizada':'Ausencia agregada');
+    calClose(); const d=pdate(ini); if(d.getFullYear()!==CAL.y||d.getMonth()!==CAL.m){CAL.y=d.getFullYear();CAL.m=d.getMonth();CAL.dia=null;}
+    calLoad();
+  }catch(ex){ err.textContent=/row-level security|permission/i.test(ex.message||'')?'Tu cuenta no tiene permiso para modificar el calendario.':'No se pudo guardar: '+(ex.message||ex); }
+  finally{ b.disabled=false; b.textContent='Guardar'; }
+});
+$('#calDel').onclick=async()=>{
+  const a=CAL.items.find(x=>x.id===CAL.editId); if(!a) return;
+  if(!confirm(`¿Eliminar la ausencia de ${a.persona} (${fmtR(a.fecha_inicio,a.fecha_fin)})? No se puede deshacer.`)) return;
+  const r=await SB.from('ausencias').delete().eq('id',a.id);
+  if(r.error){ $('#calErr').textContent='No se pudo eliminar: '+r.error.message; return; }
+  toast('Ausencia eliminada'); calClose(); calLoad();
+};
 </script>
 </body>
 </html>
