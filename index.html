@@ -249,6 +249,14 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 26%,transparent)}
 .chip:hover{background:color-mix(in srgb,var(--c) 42%,transparent)}
 .chip.pendiente{border-style:dashed;border-width:1px 1px 1px 3px;border-color:var(--c)}
+
+.chip.cubre{background:rgba(34,211,238,.10);border:1px dashed rgba(34,211,238,.7);border-left:3px solid #22d3ee;color:#cffafe}
+.chip.cubre:hover{background:rgba(34,211,238,.22)}
+.chip.cubre small{color:#67e8f9;font-size:10px}
+
+.chip.enc{margin-top:-2px;background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(251,191,36,.06));border:none;border-left:3px solid #fbbf24;border-radius:0 0 6px 6px;color:#fde68a;font-size:10.5px;padding:2px 6px 3px 8px}
+.chip.enc:hover{background:rgba(251,191,36,.3)}
+.row .det small.encl{color:#fde68a}
 .chip.rechazada{text-decoration:line-through;opacity:.55}
 .more{font-size:11px;color:#d8b4fe;text-align:left;padding:1px 4px;background:none}
 .more:hover{text-decoration:underline}
@@ -302,6 +310,8 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
   .cal-day .dn{width:100%;font-size:12px;margin:0}
   .chip{width:8px;height:8px;padding:0;border:none;border-radius:50%;background:var(--c);font-size:0}
   .chip.pendiente{background:none;border:1.5px solid var(--c)}
+  .chip.cubre{background:none;border:1.5px dashed #22d3ee}
+  .chip.enc{margin:0;border-radius:50%;background:#fbbf24;border:none}
   .more{font-size:10px;padding:0 2px}
   .cal-dow{font-size:10px;letter-spacing:.2px}
   .row{flex-wrap:wrap;gap:6px 10px}.row .when{min-width:0}.row .det{flex:1 1 100%}
@@ -453,6 +463,7 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
       <div><label for="cfTipo">Tipo</label><select id="cfTipo"></select></div>
       <div><label for="cfEstado">Estado</label><select id="cfEstado"></select></div>
       <div class="full"><label for="cfMotivo">Motivo</label><input id="cfMotivo" maxlength="200" placeholder="Ej. viaje familiar, cita médica, día de cumpleaños"></div>
+      <div class="full hidden" id="cfEncWrap"><label for="cfEnc">Quedan de encargadas</label><input id="cfEnc" list="cfPersonal" maxlength="200" placeholder="Ej. Viri, Jessi"></div>
       <div class="full"><label for="cfCubre">Quién cubre</label><input id="cfCubre" list="cfPersonal" maxlength="120" placeholder="Opcional"><datalist id="cfPersonal"></datalist></div>
       <div class="full"><label for="cfNotas">Notas</label><textarea id="cfNotas" maxlength="1000" placeholder="Opcional"></textarea></div>
     </form>
@@ -780,7 +791,7 @@ function calShell(){
       <select id="calFT" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option>${Object.entries(CAL_TIPOS).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('')}</select>
       <button class="cal-add" id="calNew">+ Agregar ausencia</button>
     </div>
-    <div class="cal-legend">${Object.values(CAL_TIPOS).map(v=>`<span><i style="background:${v.c}"></i>${v.t}</span>`).join('')}<span style="margin-left:auto"><button class="mini" id="calSumBtn">Resumen del año</button> <button class="mini" id="calOut">Cerrar sesión del calendario</button></span></div>
+    <div class="cal-legend">${Object.values(CAL_TIPOS).map(v=>`<span><i style="background:${v.c}"></i>${v.t}</span>`).join('')}<span><i style="background:none;border:1.5px dashed #22d3ee"></i>Cubre</span><span><i style="background:#fbbf24;border-radius:50%"></i>Encargadas</span><span style="margin-left:auto"><button class="mini" id="calSumBtn">Resumen del año</button> <button class="mini" id="calOut">Cerrar sesión del calendario</button></span></div>
     <div id="calSum"></div>
     <div id="calGridWrap"></div>
     <div class="cal-list" id="calList"></div>`;
@@ -828,7 +839,16 @@ function calFail(err){
   if(/JWT|session|expired|401/i.test(m)) return calLogin('Tu sesión del calendario expiró. Vuelve a entrar.');
   toast('Error: '+m);
 }
-const calVis=()=>CAL.items.filter(a=>(!CAL.fp||a.persona===CAL.fp)&&(!CAL.ft||a.tipo===CAL.ft));
+const cubreNombre=a=>(a.cubre||'').replace(/\s*\(.*$/,'').trim();
+const cubreHora=a=>{const m=(a.cubre||'').match(/\(([^)]*)\)/);return m?m[1]:'';};
+const calVis=()=>CAL.items.filter(a=>(!CAL.fp||a.persona===CAL.fp||cubreNombre(a)===CAL.fp||encList(a).includes(CAL.fp))&&(!CAL.ft||a.tipo===CAL.ft));
+const JEFA=()=>((calCfg()&&calCfg().jefa)||'Miriam');
+const esJefa=n=>String(n||'').toLowerCase()===JEFA().toLowerCase();
+const encList=a=>(a.encargadas||'').split(/\s*(?:,|\sy\s)\s*/).map(x=>x.trim()).filter(Boolean);
+const calChips=(vis,k)=>{const out=[];vis.filter(a=>a.fecha_inicio<=k&&a.fecha_fin>=k).forEach(a=>{
+  if(!CAL.fp||a.persona===CAL.fp||encList(a).includes(CAL.fp)) out.push({a,cv:false});
+  if(a.cubre&&a.estado!=='rechazada'&&(!CAL.fp||cubreNombre(a)===CAL.fp)) out.push({a,cv:true});});
+  return out.sort((x,y)=>x.cv-y.cv);};
 const calColor=a=>(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).c;
 
 function calRender(){
@@ -836,10 +856,12 @@ function calRender(){
   const [s,e]=calRange(), vis=calVis(), today=ymd(hoy);
   let h=DIAS.map(d=>`<div class="cal-dow">${d}</div>`).join('');
   for(let d=new Date(s); d<=e; d.setDate(d.getDate()+1)){
-    const k=ymd(d), dayItems=vis.filter(a=>a.fecha_inicio<=k&&a.fecha_fin>=k), max=4;
+    const k=ymd(d), dayItems=calChips(vis,k), max=5;
     const cls=['cal-day', d.getMonth()!==CAL.m?'out':'', (d.getDay()===0||d.getDay()===6)?'we':'', k===today?'today':'', k===CAL.dia?'sel':''].join(' ');
     h+=`<div class="${cls}" data-day="${k}"><div class="dn">${d.getDate()}</div>`+
-      dayItems.slice(0,max).map(a=>`<button class="chip ${esc(a.estado)}" style="--c:${calColor(a)}" data-id="${a.id}" title="${esc(a.persona+' · '+(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).t+(a.motivo?' · '+a.motivo:'')+(a.estado!=='aprobada'?' · '+CAL_EST[a.estado]:''))}">${esc(a.persona)}</button>`).join('')+
+      dayItems.slice(0,max).map(({a,cv})=>cv
+        ? `<button class="chip cubre ${esc(a.estado)}" style="--c:#22d3ee" data-id="${a.id}" title="${esc(cubreNombre(a)+' cubre a '+a.persona+(cubreHora(a)?' · '+cubreHora(a):''))}">↻ ${esc(cubreNombre(a))}${cubreHora(a)?` <small>${esc(cubreHora(a))}</small>`:''}</button>`
+        : `<button class="chip ${esc(a.estado)}" style="--c:${calColor(a)}" data-id="${a.id}" title="${esc(a.persona+' · '+(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).t+(a.motivo?' · '+a.motivo:'')+(a.cubre?' · Cubre: '+a.cubre:'')+(a.estado!=='aprobada'?' · '+CAL_EST[a.estado]:''))}">${esc(a.persona)}</button>`+(a.encargadas&&a.estado!=='rechazada'?`<button class="chip enc" style="--c:#fbbf24" data-id="${a.id}" title="${esc('Quedan de encargadas: '+a.encargadas)}">★ ${esc(encList(a).join(', '))}</button>`:'')).join('')+
       (dayItems.length>max?`<button class="more" data-more="${k}">+${dayItems.length-max} más</button>`:'')+`</div>`;
   }
   $('#calGridWrap').innerHTML=`<div class="cal-grid">${h}</div>`;
@@ -852,7 +874,7 @@ function calRenderList(vis){
   $('#calList').innerHTML=`<h3>${title}</h3>`+(rows.length? rows.map(a=>{const t=CAL_TIPOS[a.tipo]||CAL_TIPOS.otro, n=nDias(a.fecha_inicio,a.fecha_fin);
     return `<div class="row"><span class="dot" style="background:${t.c}"></span><span class="who2">${esc(a.persona)}</span>
       <span class="when">${fmtR(a.fecha_inicio,a.fecha_fin)} · ${n} día${n===1?'':'s'}</span>
-      <span class="det"><span class="tag" style="--c:${t.c}">${t.t}</span>${esc(a.motivo||'')}${a.cubre?`<small>Cubre: ${esc(a.cubre)}</small>`:''}${a.notas&&a.notas!=='Importado del PowerPoint'?`<small>${esc(a.notas)}</small>`:''}</span>
+      <span class="det"><span class="tag" style="--c:${t.c}">${t.t}</span>${esc(a.motivo||'')}${a.cubre?`<small>Cubre: ${esc(a.cubre)}</small>`:''}${a.encargadas?`<small class="encl">★ Quedan de encargadas: ${esc(a.encargadas)}</small>`:''}${a.notas&&a.notas!=='Importado del PowerPoint'?`<small>${esc(a.notas)}</small>`:''}</span>
       <span class="est ${esc(a.estado)}">${CAL_EST[a.estado]||esc(a.estado)}</span>
       <button class="mini" data-id="${a.id}">Editar</button></div>`;}).join('') : '<p style="color:var(--muted)">Sin ausencias registradas.</p>');
 }
@@ -891,13 +913,15 @@ function calEdit(id,fecha){
   $('#cfNueva').classList.add('hidden'); $('#cfNueva').value='';
   $('#cfIni').value=a?a.fecha_inicio:fecha; $('#cfFin').value=a?a.fecha_fin:fecha;
   $('#cfTipo').value=a?a.tipo:(CAL.ft||'vacaciones'); $('#cfEstado').value=a?a.estado:'aprobada';
-  $('#cfMotivo').value=a?(a.motivo||''):''; $('#cfCubre').value=a?(a.cubre||''):''; $('#cfNotas').value=a?(a.notas||''):'';
+  $('#cfMotivo').value=a?(a.motivo||''):''; $('#cfEnc').value=a?(a.encargadas||''):''; calEncToggle(); $('#cfCubre').value=a?(a.cubre||''):''; $('#cfNotas').value=a?(a.notas||''):'';
   $('#calDel').classList.toggle('hidden',!a); $('#calErr').textContent='';
   $('#calModal').classList.remove('hidden');
   setTimeout(()=>(a?$('#cfMotivo'):$('#cfPersona')).focus(),30);
 }
 function calClose(){ $('#calModal').classList.add('hidden'); CAL.editId=null; }
-$('#cfPersona').addEventListener('change',e=>{const n=e.target.value==='__nueva';$('#cfNueva').classList.toggle('hidden',!n);if(n)$('#cfNueva').focus();});
+function calEncToggle(){ $('#cfEncWrap').classList.toggle('hidden',!esJefa($('#cfPersona').value==='__nueva'?$('#cfNueva').value:$('#cfPersona').value)); }
+$('#cfNueva').addEventListener('input',calEncToggle);
+$('#cfPersona').addEventListener('change',e=>{calEncToggle();const n=e.target.value==='__nueva';$('#cfNueva').classList.toggle('hidden',!n);if(n)$('#cfNueva').focus();});
 $('#cfIni').addEventListener('change',()=>{ if(!$('#cfFin').value||$('#cfFin').value<$('#cfIni').value) $('#cfFin').value=$('#cfIni').value; });
 $('#calCancel').onclick=calClose;
 $('#calModal').addEventListener('click',e=>{ if(e.target.id==='calModal') calClose(); });
@@ -912,7 +936,7 @@ $('#calForm').addEventListener('submit',async e=>{
   if(!ini||!fin) return err.textContent='Indica las fechas.';
   if(fin<ini) return err.textContent='La fecha "Hasta" no puede ser anterior a "Desde".';
   const row={persona,fecha_inicio:ini,fecha_fin:fin,tipo:$('#cfTipo').value,estado:$('#cfEstado').value,
-    motivo:$('#cfMotivo').value.trim()||null,cubre:$('#cfCubre').value.trim()||null,notas:$('#cfNotas').value.trim()||null};
+    motivo:$('#cfMotivo').value.trim()||null,cubre:$('#cfCubre').value.trim()||null,encargadas:(esJefa(persona)&&$('#cfEnc').value.trim())||null,notas:$('#cfNotas').value.trim()||null};
   const b=$('#calSave'); b.disabled=true; b.textContent='Guardando…';
   try{
     if(!CAL.personal.some(p=>p.nombre===persona)){
