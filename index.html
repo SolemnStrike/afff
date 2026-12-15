@@ -712,7 +712,9 @@ try{ sessionStorage.removeItem(CAL_KEY); }catch(e){} // al recargar o salir del 
 const CAL_TIPOS={
   vacaciones:{t:'Vacaciones',c:'#34d399'}, tiempo_a_favor:{t:'Tiempo a favor',c:'#60a5fa'},
   incapacidad:{t:'Incapacidad',c:'#fb7185'}, cumpleanos:{t:'Día de cumpleaños',c:'#f472b6'},
-  capacitacion:{t:'Capacitación',c:'#fbbf24'}, permiso:{t:'Permiso',c:'#a78bfa'}, otro:{t:'Otro',c:'#94a3b8'}};
+  capacitacion:{t:'Capacitación',c:'#fbbf24'}, permiso:{t:'Permiso',c:'#a78bfa'},
+  noche:{t:'Turno de noche',c:'#6366f1',i:'☾'}, guardia:{t:'Guardia',c:'#f97316',i:'⚑'}, descanso:{t:'Descanso',c:'#a3e635'}, cobertura:{t:'Cubre turno',c:'#22d3ee',i:'↻'},
+  otro:{t:'Otro',c:'#94a3b8'}};
 const CAL_EST={aprobada:'Aprobada',pendiente:'Pendiente',rechazada:'Rechazada'};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -866,7 +868,7 @@ function calRender(){
     h+=`<div class="${cls}" data-day="${k}"><div class="dn">${d.getDate()}</div>`+
       dayItems.slice(0,max).map(({a,cv,c})=>cv
         ? `<button class="chip cubre ${esc(a.estado)}" style="--c:#22d3ee" data-id="${a.id}" title="${esc(c.n+' cubre a '+a.persona+(c.h?' · '+c.h:''))}">↻ ${esc(c.n)}${c.h?` <small>${esc(c.h)}</small>`:''}</button>`
-        : `<button class="chip ${esc(a.estado)}" style="--c:${calColor(a)}" data-id="${a.id}" title="${esc(a.persona+' · '+(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).t+(a.motivo?' · '+a.motivo:'')+(a.cubre?' · Cubre: '+a.cubre:'')+(a.estado!=='aprobada'?' · '+CAL_EST[a.estado]:''))}">${esc(a.persona)}</button>`+(a.encargadas&&a.estado!=='rechazada'?`<button class="chip enc" style="--c:#fbbf24" data-id="${a.id}" title="${esc('Quedan de encargadas: '+a.encargadas)}">★ ${esc(encList(a).join(', '))}</button>`:'')).join('')+
+        : `<button class="chip ${esc(a.estado)}" style="--c:${calColor(a)}" data-id="${a.id}" title="${esc(a.persona+' · '+(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).t+(a.motivo?' · '+a.motivo:'')+(a.cubre?' · Cubre: '+a.cubre:'')+(a.estado!=='aprobada'?' · '+CAL_EST[a.estado]:''))}">${CAL_TIPOS[a.tipo]&&CAL_TIPOS[a.tipo].i?CAL_TIPOS[a.tipo].i+' ':''}${esc(a.persona)}</button>`+(a.encargadas&&a.estado!=='rechazada'?`<button class="chip enc" style="--c:#fbbf24" data-id="${a.id}" title="${esc('Quedan de encargadas: '+a.encargadas)}">★ ${esc(encList(a).join(', '))}</button>`:'')).join('')+
       (dayItems.length>max?`<button class="more" data-more="${k}">+${dayItems.length-max} más</button>`:'')+`</div>`;
   }
   $('#calGridWrap').innerHTML=`<div class="cal-grid">${h}</div>`;
