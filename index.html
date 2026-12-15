@@ -291,6 +291,12 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
 .cal-del{background:rgba(255,107,129,.14);border:1px solid #ff6b8166;color:#ffb3c0;padding:10px 14px;border-radius:11px;font-size:13px}
 .cal-del:hover{background:rgba(255,107,129,.28)}
 .cal-err{color:var(--danger);font-size:13px;margin-top:10px;min-height:16px}
+.cb-wrap{position:relative}
+.cb-wrap input{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d8b4fe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;cursor:pointer}
+.cb-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;max-height:210px;overflow:auto;padding:5px;background:#121a33;border:1px solid rgba(192,132,252,.45);border-radius:11px;box-shadow:0 14px 34px #000a}
+.cb-list button{display:block;width:100%;text-align:left;background:none;border:0;color:#e6ebff;padding:8px 10px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.cb-list button:hover,.cb-list button.on{background:linear-gradient(135deg,rgba(244,114,182,.28),rgba(139,92,246,.28));color:#fff}
+.cb-list .cb-empty{padding:8px 10px;color:var(--muted);font-size:13px}
 .cal-load{opacity:.55;pointer-events:none}
 .cal-bar select,.cal-form select{color-scheme:dark;-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:38px;
   background:linear-gradient(135deg,rgba(244,114,182,.16),rgba(139,92,246,.16)) padding-box,rgba(10,14,32,.55);
@@ -463,8 +469,8 @@ kbd{background:var(--glass2);border:1px solid var(--line);border-bottom-width:2p
       <div><label for="cfTipo">Tipo</label><select id="cfTipo"></select></div>
       <div><label for="cfEstado">Estado</label><select id="cfEstado"></select></div>
       <div class="full"><label for="cfMotivo">Motivo</label><input id="cfMotivo" maxlength="200" placeholder="Ej. viaje familiar, cita médica, día de cumpleaños"></div>
-      <div class="full hidden" id="cfEncWrap"><label for="cfEnc">Quedan de encargadas</label><input id="cfEnc" list="cfPersonal" maxlength="200" placeholder="Ej. Viri, Jessi"></div>
-      <div class="full"><label for="cfCubre">Quién cubre</label><input id="cfCubre" list="cfPersonal" maxlength="120" placeholder="Opcional"><datalist id="cfPersonal"></datalist></div>
+      <div class="full hidden" id="cfEncWrap"><label for="cfEnc">Quedan de encargadas</label><div class="cb-wrap"><input id="cfEnc" maxlength="200" placeholder="Elige de la lista o escribe (Ej. Viri, Jessi)" autocomplete="off"><div class="cb-list hidden" role="listbox"></div></div></div>
+      <div class="full"><label for="cfCubre">Quién cubre</label><div class="cb-wrap"><input id="cfCubre" maxlength="200" placeholder="Opcional · elige una o varias (Ej. Laura Ríos (8 a 4), Jessi)" autocomplete="off"><div class="cb-list hidden" role="listbox"></div></div></div>
       <div class="full"><label for="cfNotas">Notas</label><textarea id="cfNotas" maxlength="1000" placeholder="Opcional"></textarea></div>
     </form>
     <div class="cal-err" id="calErr"></div>
@@ -839,15 +845,14 @@ function calFail(err){
   if(/JWT|session|expired|401/i.test(m)) return calLogin('Tu sesión del calendario expiró. Vuelve a entrar.');
   toast('Error: '+m);
 }
-const cubreNombre=a=>(a.cubre||'').replace(/\s*\(.*$/,'').trim();
-const cubreHora=a=>{const m=(a.cubre||'').match(/\(([^)]*)\)/);return m?m[1]:'';};
-const calVis=()=>CAL.items.filter(a=>(!CAL.fp||a.persona===CAL.fp||cubreNombre(a)===CAL.fp||encList(a).includes(CAL.fp))&&(!CAL.ft||a.tipo===CAL.ft));
+const cubreList=a=>((a.cubre||'').match(/[^,(]+(?:\([^)]*\))?/g)||[]).map(x=>{x=x.trim();const m=x.match(/\(([^)]*)\)/);return {n:x.replace(/\s*\(.*$/,'').trim(),h:m?m[1].trim():''};}).filter(c=>c.n);
+const calVis=()=>CAL.items.filter(a=>(!CAL.fp||a.persona===CAL.fp||cubreList(a).some(c=>c.n===CAL.fp)||encList(a).includes(CAL.fp))&&(!CAL.ft||a.tipo===CAL.ft));
 const JEFA=()=>((calCfg()&&calCfg().jefa)||'Miriam');
 const esJefa=n=>String(n||'').toLowerCase()===JEFA().toLowerCase();
 const encList=a=>(a.encargadas||'').split(/\s*(?:,|\sy\s)\s*/).map(x=>x.trim()).filter(Boolean);
 const calChips=(vis,k)=>{const out=[];vis.filter(a=>a.fecha_inicio<=k&&a.fecha_fin>=k).forEach(a=>{
   if(!CAL.fp||a.persona===CAL.fp||encList(a).includes(CAL.fp)) out.push({a,cv:false});
-  if(a.cubre&&a.estado!=='rechazada'&&(!CAL.fp||cubreNombre(a)===CAL.fp)) out.push({a,cv:true});});
+  if(a.estado!=='rechazada') cubreList(a).forEach(c=>{ if(!CAL.fp||c.n===CAL.fp) out.push({a,cv:true,c}); });});
   return out.sort((x,y)=>x.cv-y.cv);};
 const calColor=a=>(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).c;
 
@@ -859,8 +864,8 @@ function calRender(){
     const k=ymd(d), dayItems=calChips(vis,k), max=5;
     const cls=['cal-day', d.getMonth()!==CAL.m?'out':'', (d.getDay()===0||d.getDay()===6)?'we':'', k===today?'today':'', k===CAL.dia?'sel':''].join(' ');
     h+=`<div class="${cls}" data-day="${k}"><div class="dn">${d.getDate()}</div>`+
-      dayItems.slice(0,max).map(({a,cv})=>cv
-        ? `<button class="chip cubre ${esc(a.estado)}" style="--c:#22d3ee" data-id="${a.id}" title="${esc(cubreNombre(a)+' cubre a '+a.persona+(cubreHora(a)?' · '+cubreHora(a):''))}">↻ ${esc(cubreNombre(a))}${cubreHora(a)?` <small>${esc(cubreHora(a))}</small>`:''}</button>`
+      dayItems.slice(0,max).map(({a,cv,c})=>cv
+        ? `<button class="chip cubre ${esc(a.estado)}" style="--c:#22d3ee" data-id="${a.id}" title="${esc(c.n+' cubre a '+a.persona+(c.h?' · '+c.h:''))}">↻ ${esc(c.n)}${c.h?` <small>${esc(c.h)}</small>`:''}</button>`
         : `<button class="chip ${esc(a.estado)}" style="--c:${calColor(a)}" data-id="${a.id}" title="${esc(a.persona+' · '+(CAL_TIPOS[a.tipo]||CAL_TIPOS.otro).t+(a.motivo?' · '+a.motivo:'')+(a.cubre?' · Cubre: '+a.cubre:'')+(a.estado!=='aprobada'?' · '+CAL_EST[a.estado]:''))}">${esc(a.persona)}</button>`+(a.encargadas&&a.estado!=='rechazada'?`<button class="chip enc" style="--c:#fbbf24" data-id="${a.id}" title="${esc('Quedan de encargadas: '+a.encargadas)}">★ ${esc(encList(a).join(', '))}</button>`:'')).join('')+
       (dayItems.length>max?`<button class="more" data-more="${k}">+${dayItems.length-max} más</button>`:'')+`</div>`;
   }
@@ -906,7 +911,7 @@ function calEdit(id,fecha){
   $('#calMTitle').textContent=a?'Editar ausencia':'Nueva ausencia';
   const nombres=CAL.personal.filter(p=>p.activo||(a&&p.nombre===a.persona)).map(p=>p.nombre);
   $('#cfPersona').innerHTML='<option value="">Selecciona…</option>'+nombres.map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__nueva">+ Agregar persona…</option>';
-  $('#cfPersonal').innerHTML=nombres.map(n=>`<option value="${esc(n)}">`).join('');
+  CAL.nombres=nombres;
   $('#cfTipo').innerHTML=Object.entries(CAL_TIPOS).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('');
   $('#cfEstado').innerHTML=Object.entries(CAL_EST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('#cfPersona').value=a?a.persona:(CAL.fp||'');
@@ -922,6 +927,33 @@ function calClose(){ $('#calModal').classList.add('hidden'); CAL.editId=null; }
 function calEncToggle(){ $('#cfEncWrap').classList.toggle('hidden',!esJefa($('#cfPersona').value==='__nueva'?$('#cfNueva').value:$('#cfPersona').value)); }
 $('#cfNueva').addEventListener('input',calEncToggle);
 $('#cfPersona').addEventListener('change',e=>{calEncToggle();const n=e.target.value==='__nueva';$('#cfNueva').classList.toggle('hidden',!n);if(n)$('#cfNueva').focus();});
+function calCombo(inp,multi){
+  const box=inp.parentNode.querySelector('.cb-list'); let idx=-1;
+  const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const partes=()=>multi?inp.value.split(','):[inp.value];
+  const actual=()=>{const p=partes();return p[p.length-1].replace(/\s*\(.*$/,'').trim();};
+  const opciones=()=>{const q=norm(actual()),ya=multi?partes().slice(0,-1).map(x=>x.trim()):[];
+    const yo=$('#cfPersona').value, ya2=ya.map(x=>x.replace(/\s*\(.*$/,'').trim()); const todos=(CAL.nombres||[]).filter(n=>n!==yo&&!ya2.includes(n)); const f=todos.filter(n=>norm(n).includes(q));
+    return f.length||!q?f:todos;};
+  const pintar=()=>{const ops=opciones(); idx=Math.min(idx,ops.length-1);
+    box.innerHTML=ops.length?ops.map((n,i)=>`<button type="button" role="option" class="${i===idx?'on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join(''):'<div class="cb-empty">No hay personal registrado</div>';
+    box.classList.remove('hidden'); const on=box.querySelector('.on'); if(on) on.scrollIntoView({block:'nearest'});};
+  const cerrar=()=>{box.classList.add('hidden'); idx=-1;};
+  const elegir=n=>{ if(multi){const pp=partes(),hora=(pp[pp.length-1].match(/\s*\(.*$/)||[''])[0],p=pp.slice(0,-1).map(x=>x.trim()).filter(Boolean); p.push(n+hora); inp.value=p.join(', ')+', ';}
+    else { const hora=(inp.value.match(/\s*\(.*$/)||[''])[0]; inp.value=n+hora; }
+    inp.focus(); if(multi) pintar(); else cerrar(); };
+  inp.addEventListener('focus',()=>{idx=-1;pintar();});
+  inp.addEventListener('click',()=>{ if(box.classList.contains('hidden')) pintar(); });
+  inp.addEventListener('input',()=>{ if(multi&&/,\s*\($/.test(inp.value)) inp.value=inp.value.replace(/,\s*\($/,' ('); idx=0;pintar();});
+  inp.addEventListener('blur',()=>setTimeout(()=>{ cerrar(); if(multi) inp.value=inp.value.replace(/[\s,]+$/,''); },150));
+  inp.addEventListener('keydown',e=>{ const ops=box.querySelectorAll('button');
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(box.classList.contains('hidden')) pintar();
+      idx=ops.length?(idx+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length:-1; pintar(); }
+    else if(e.key==='Enter'&&!box.classList.contains('hidden')&&idx>=0&&ops[idx]){ e.preventDefault(); elegir(ops[idx].dataset.n); }
+    else if(e.key==='Escape'&&!box.classList.contains('hidden')){ e.preventDefault(); e.stopPropagation(); cerrar(); } });
+  box.addEventListener('mousedown',e=>{ const b=e.target.closest('button'); if(b){ e.preventDefault(); elegir(b.dataset.n); } });
+}
+calCombo($('#cfCubre'),true); calCombo($('#cfEnc'),true);
 $('#cfIni').addEventListener('change',()=>{ if(!$('#cfFin').value||$('#cfFin').value<$('#cfIni').value) $('#cfFin').value=$('#cfIni').value; });
 $('#calCancel').onclick=calClose;
 $('#calModal').addEventListener('click',e=>{ if(e.target.id==='calModal') calClose(); });
