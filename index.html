@@ -345,6 +345,17 @@ select option:checked,.cal-bar select option:checked,.cal-form select option:che
   .cal-dow{font-size:10px;letter-spacing:.2px}
   .row{flex-wrap:wrap;gap:6px 10px}.row .when{min-width:0}.row .det{flex:1 1 100%}
   .cal-form{grid-template-columns:1fr}
+  html,body{overflow-x:hidden}
+  *,*::before,*::after{box-sizing:border-box}
+  .cal-modal{align-items:flex-end;padding:0}
+  .cal-modal .box{max-width:none;max-height:92vh;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .cal-form>*{min-width:0}
+  .cal-form input,.cal-form select,.cal-form textarea{min-width:0;max-width:100%;font-size:16px}
+  .cal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cal-actions .sp{display:none}
+  .cal-actions .hidden{display:none!important}
+  .cal-actions .cal-del{grid-column:1/-1}
+  .cal-actions .cal-add,.cal-actions .cal-ghost{width:100%;text-align:center}
 }
 </style>
 </head>
