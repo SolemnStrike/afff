@@ -355,6 +355,13 @@ select option:checked,.cal-bar select option:checked,.cal-form select option:che
   .cal-actions .cal-del{grid-column:1/-1}
   .cal-actions .cal-add,.cal-actions .cal-ghost{width:100%;text-align:center}
 }
+.rot-tip{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,8,20,.75);backdrop-filter:blur(6px)}
+.rot-tip.show{display:flex}
+.rot-tip .box{max-width:320px;text-align:center;background:#121a33f2;border:1px solid var(--line);border-radius:18px;padding:24px 20px;color:#fff}
+.rot-tip p{margin:0 0 16px;font-size:15px;line-height:1.4}
+.rot-tip svg{width:150px;height:auto;margin:4px 0 16px}
+.rot-tip button{background:var(--g-cal);color:#fff;font-weight:600;padding:10px 18px;border-radius:11px;font-size:14px;border:0}
+@media(min-width:561px){.rot-tip{display:none!important}}
 </style>
 </head>
 <body>
@@ -1010,7 +1017,13 @@ function loadSupabase(){
 }
 function calMsg(html){ $('#calBody').innerHTML=`<div class="cal-panel cal-msg">${html}</div>`; }
 
-async function calOpen(){
+async function rotTip(){
+  if(!matchMedia('(max-width:560px) and (orientation:portrait)').matches) return;
+  if(sessionStorage.getItem('rotTipOk')) return;
+  $('#rotTip').classList.add('show');
+}
+document.addEventListener('click',e=>{ if(e.target.id==='rotTipOk'){ sessionStorage.setItem('rotTipOk','1'); $('#rotTip').classList.remove('show'); } });
+async function calOpen(){ rotTip();
   if(!calAllowed()) return;
   const c=calCfg();
   if(!c.supabaseUrl||!c.supabaseKey||/TU_PROYECTO|PEGA_AQUI/.test(c.supabaseUrl+c.supabaseKey)){
@@ -1256,5 +1269,16 @@ $('#calDel').onclick=async()=>{
   toast('Ausencia eliminada'); calClose(); calLoad();
 };
 </script>
+<div class="rot-tip" id="rotTip" role="dialog" aria-modal="true" aria-labelledby="rotTipMsg">
+  <div class="box">
+    <p id="rotTipMsg">Para una mejor experiencia en móvil, visualizar el calendario de manera horizontal</p>
+    <svg viewBox="0 0 260 120" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="28" y="14" width="44" height="82" rx="8"/><line x1="44" y1="84" x2="56" y2="84"/>
+      <path d="M100 55h56" stroke-width="3"/><path d="M146 45l12 10-12 10"/>
+      <rect x="180" y="34" width="82" height="50" rx="8" transform="rotate(0)"/><line x1="200" y1="77" x2="244" y2="77"/>
+    </svg>
+    <button type="button" id="rotTipOk">Entendido</button>
+  </div>
+</div>
 </body>
 </html>
